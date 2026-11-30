@@ -47,6 +47,7 @@ export function storeInitializationData(v) {
     page_results_duration: v.game_statics.page_results_duration || 15,
     page_error_duration: v.game_statics.page_error_duration || 20,
     gameId: v.game_statics.game_id,
+    gameName: (v.game_statics.game_name || "").toLowerCase(),
     channel: {
       id: v.game_statics.channel_id,
       name: (v.game_statics.channel_name || "").toUpperCase(),
