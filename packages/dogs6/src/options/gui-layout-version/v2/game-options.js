@@ -56,12 +56,20 @@ export function getMainSplitDurations(
 const PAGE_DURATIONS_BY_EVENT_DURATION = {
   dogs: {
     240: { main: 22, secondary: 15, trifecta: 15, results: 31 }, // cani 4 min
+    // cani 5 min (8 corridori): accoppiate 2 x 10s, trio in ordine 4 x 10s
+    300: { main: 20, secondary: 20, trifecta: 40, results: 30 },
+  },
+  horses: {
+    // cavalli: stessi tempi per ogni durata dell'evento
+    default: { main: 19, secondary: 10, trifecta: 10, results: 30 },
   },
 };
 
 function getPageDurations(statics) {
   const byDuration = PAGE_DURATIONS_BY_EVENT_DURATION[statics.gameName];
-  const override = byDuration && byDuration[statics.game_total_duration];
+  const override =
+    byDuration &&
+    (byDuration[statics.game_total_duration] || byDuration.default);
   if (override) return override;
 
   const { main, secondary } = getMainSplitDurations(

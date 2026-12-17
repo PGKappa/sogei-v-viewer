@@ -191,3 +191,8 @@ $PANEL_HEIGHT: 12vh;
 
 
   
+// Grafica a 8 corridori: 8 caselle sulla barra delle posizioni.
+.racers-8 .track-animation .track-animation-primary .racerContainer {
+  width: calc(100% / 8);
+  min-width: calc(100% / 8);
+}

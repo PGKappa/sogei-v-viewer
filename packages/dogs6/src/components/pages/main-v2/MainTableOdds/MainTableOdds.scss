@@ -170,3 +170,11 @@
 
 	}
 }
+// 8 corridori: celle più strette per far stare le 8 quote nella riga.
+.racers-8 .main-table-v2.main-table-odds-v2 .content .row {
+	min-width: 0;
+
+	.main-table-odds-entry {
+		padding: 0 1vh;
+	}
+}

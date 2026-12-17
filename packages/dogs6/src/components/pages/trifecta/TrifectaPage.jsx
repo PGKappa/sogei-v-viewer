@@ -2,6 +2,7 @@ import React from "react";
 import "./TrifectaPage.scss";
 import OddsPage from "../OddsPage.jsx";
 import TrifectaTable from "./TrifectaTableOdds/TrifectaTableOdds.jsx";
+import TrifectaTable8 from "./TrifectaTableOdds/TrifectaTableOdds8.jsx";
 
 const TrifectaPage = React.memo(
   ({
@@ -25,7 +26,12 @@ const TrifectaPage = React.memo(
     global,
     headerVersion,
     showTagReal,
+    racersLayout,
+    trifectaVisit,
+    trifectaDuration,
   }) => {
+    // Grafica a 6 o a 8 corridori (vedi options/racers.js).
+    const Trifecta = racersLayout === 8 ? TrifectaTable8 : TrifectaTable;
     return (
       <>
         
@@ -45,7 +51,9 @@ const TrifectaPage = React.memo(
             headerVersion={headerVersion}
             trackName={trackName}
           >
-            <TrifectaTable
+            <Trifecta
+              key={racersLayout === 8 ? trifectaVisit : undefined}
+              pageDuration={trifectaDuration}
               dict={dict}
               odds={odds}
               sortedTrifectaOdds={sortedTrifectaOdds}

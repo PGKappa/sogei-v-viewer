@@ -47,6 +47,7 @@ const ResultPage = ({
       nextRacePalDescText: "",
       nextRaceCodeDescText: "",
       gameNameText: "",
+      pageResults: {},
     });
 
   const {
@@ -58,22 +59,19 @@ const ResultPage = ({
     multi = "",
   } = previousEvent;
 
-  const [racerNumbers, setRacerNumbers] = useState([]),
-    [names, setNames] = useState([]),
-    [quinellaArrival, setQuinellaArrival] = useState([]),
-    [boxedTrifectaArrival, setBoxedTrifectaArrival] = useState([]);
-
-  useEffect(() => {
-
-    console.log("Inizio Giorno ", inizioGiorno);
-    console.log("Fine Giorno ", fineGiorno);
-    
-    const newRacerNumbers = arrival.map((x) => x.number);
-    setRacerNumbers(newRacerNumbers);
-    setNames(arrival.map((x) => x.name));
-    setQuinellaArrival(newRacerNumbers.slice(0, 2).sort());
-    setBoxedTrifectaArrival(newRacerNumbers.slice(0, 3).sort());
-  }, [arrival]);
+  // Derivati dall'arrivo nello stesso render delle quote: se fossero copiati
+  // nello stato con un effetto, al cambio evento (es. da 8 a 6 corridori) il
+  // primo render userebbe l'arrivo vecchio con le quote nuove.
+  const { racerNumbers, names, quinellaArrival, boxedTrifectaArrival } =
+    useMemo(() => {
+      const numbers = arrival.map((x) => x.number);
+      return {
+        racerNumbers: numbers,
+        names: arrival.map((x) => x.name),
+        quinellaArrival: numbers.slice(0, 2).sort(),
+        boxedTrifectaArrival: numbers.slice(0, 3).sort(),
+      };
+    }, [arrival]);
 
   useEffect(() => {
     if (dict) {
@@ -468,10 +466,10 @@ const ResultPage = ({
                         return (
                           <div key={idx} className="columnResult columnNormal">
                             <p className="dataContainerText1">
-                              {r.pageResults[`${market}_${selection}`]}
+                              {r.pageResults?.[`${market}_${selection}`]}
                             </p>
                             <p className="racerOdds">
-                              {odds[market][selection]}
+                              {odds?.[market]?.[selection]}
                             </p>
                           </div>
                         );

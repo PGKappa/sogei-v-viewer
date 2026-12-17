@@ -85,3 +85,10 @@ $TABLE_HEIGHT: calc((100% - 28px) / 3);
 		}
 	}	
 }
+
+// Grafica a 8 corridori: le tabelle a 7 colonne non devono allargare la
+// colonna delle quote oltre lo spazio lasciato dal pannello di destra.
+.racers-8 #page-secondary .main .wrapper .left {
+	flex: 1 1 0%;
+	min-width: 0;
+}
