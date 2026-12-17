@@ -1,3 +1,5 @@
+import { applyRacersClass, racersLayout, racersLayoutOf } from "./racers";
+
 const data = {
   global: {
     mode: {},
@@ -39,6 +41,7 @@ export function storeInitializationData(v) {
   document.body.classList.remove("horses");
   document.body.classList.add(v.game_statics.game_name);
   let g = v.game_statics;
+  applyRacersClass(racersLayout(g.game_racers));
  // console.log("DATA ARRIVED", v);
   data.statics = {
     game_total_duration: v.game_statics.game_total_duration || 240,
@@ -202,6 +205,15 @@ export function storeEventInfoData(v) {
         previousChannelResults: v.previous_channel_result,
       }),
     });
+
+  // Grafica a 6 o a 8 corridori: l'evento precedente (VIDEO, RESULTS) può
+  // averne un numero diverso da quello corrente (pagine delle quote).
+  data.event.current.racersLayout = racersLayoutOf(data.event.current);
+  if (data.event.previous) {
+    data.event.previous.racersLayout = data.event.previous.isVoid
+      ? data.event.current.racersLayout
+      : racersLayoutOf(data.event.previous);
+  }
 
   data.timeCountdownWasSet = +new Date();
   //data.timeCountdownWasSet = new Date().getTime();

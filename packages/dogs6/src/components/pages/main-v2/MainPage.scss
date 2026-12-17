@@ -44,24 +44,44 @@ $NUM_TABLE_HEADER_ROWS: 5;
 $NUM_TABLE_WITH_ONE_ROW: 4;
 $NUM_TOTAL_ROWS: $NUM_TABLE_HEADER_ROWS + $NUM_RACERS + $NUM_TABLE_WITH_ONE_ROW;
 
-.main-table-v2.table-racers-info {
-	height: calc(#{$TOTAL_HEIGHT} / #{$NUM_TOTAL_ROWS} * #{$NUM_RACERS + 1});
-	.titlebar {
-		height: calc(100% / #{$NUM_RACERS + 1});
-		min-height: calc(100% / #{$NUM_RACERS + 1});
-		max-height: calc(100% / #{$NUM_RACERS + 1});
-	}
-	.content {
-		height: calc(100% / #{$NUM_RACERS + 1} * #{$NUM_RACERS});
-		.row  {
-			//height: 50px;
-	
-			min-height: calc(100% / #{$NUM_RACERS});
-			max-height: calc(100% / #{$NUM_RACERS});
-			height: calc(100% / #{$NUM_RACERS});
-			flex: unset;
+// Altezze della tabella corridori in funzione del numero di corridori:
+// $NUM_RACERS (6) di default, 8 con la classe racers-8 sul <body>.
+@mixin table-racers-info-heights($num-racers) {
+	$num-total-rows: $NUM_TABLE_HEADER_ROWS + $num-racers + $NUM_TABLE_WITH_ONE_ROW;
+
+	.main-table-v2.table-racers-info {
+		height: calc(#{$TOTAL_HEIGHT} / #{$num-total-rows} * #{$num-racers + 1});
+		.titlebar {
+			height: calc(100% / #{$num-racers + 1});
+			min-height: calc(100% / #{$num-racers + 1});
+			max-height: calc(100% / #{$num-racers + 1});
+		}
+		.content {
+			height: calc(100% / #{$num-racers + 1} * #{$num-racers});
+			.row  {
+				//height: 50px;
+
+				min-height: calc(100% / #{$num-racers});
+				max-height: calc(100% / #{$num-racers});
+				height: calc(100% / #{$num-racers});
+				flex: unset;
+			}
 		}
 	}
+
+	.main-table-v2.main-table-odds-v2 {
+		height: calc(#{$TOTAL_HEIGHT} / #{$num-total-rows} * 2 + #{$PAGE_ODDS_INTERNAL_BORDER_WIDTH});
+	}
+
+	.wrapper-others {
+		height: calc(#{$TOTAL_HEIGHT} / #{$num-total-rows} * 2 + #{$PAGE_ODDS_INTERNAL_BORDER_WIDTH});
+	}
+}
+
+@include table-racers-info-heights($NUM_RACERS);
+
+.racers-8 {
+	@include table-racers-info-heights(8);
 }
 
 .main-table-v2.main-table-odds-v2 {
@@ -97,3 +117,10 @@ $NUM_TOTAL_ROWS: $NUM_TABLE_HEADER_ROWS + $NUM_RACERS + $NUM_TABLE_WITH_ONE_ROW;
 	}
 }
 
+
+// Con 8 corridori il contenuto della colonna sinistra è più largo:
+// evita che spinga la colonna "ultimi risultati" fuori schermo.
+.racers-8 #page-main .main .wrapper .left {
+	flex: 1 1 0%;
+	min-width: 0;
+}
