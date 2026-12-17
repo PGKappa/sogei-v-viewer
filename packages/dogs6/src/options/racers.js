@@ -26,6 +26,12 @@ export function racersLayoutOf(event) {
   return racersLayout(countRacers(event));
 }
 
+// Under/over sul numero del primo arrivato: 3.5 con 6 corridori, 4.5 con 8.
+// Restituisce il numero più alto che vale "under".
+export function underMaxNumber(layout) {
+  return layout === 8 ? 4 : 3;
+}
+
 export function applyRacersClass(layout) {
   const body = document.body;
   if (!body || !body.classList) return;
