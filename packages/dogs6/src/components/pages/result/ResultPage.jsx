@@ -6,7 +6,6 @@ import Footer from "../../Footer/Footer.jsx";
 import Multiplier from "../../Multiplier/Multiplier.jsx";
 import Titlebar from "../../Titlebar/Titlebar.jsx";
 import Cockade from "../../Cockade";
-import { racersLayoutOf, underMaxNumber } from "../../../options/racers";
 
 const ResultPage = ({
   dict,
@@ -174,9 +173,6 @@ const ResultPage = ({
   }, [dict]);
 
   const isValidArrival = racerNumbers.length == 3;
-  const underMax = underMaxNumber(
-    previousEvent.racersLayout || racersLayoutOf(previousEvent)
-  );
 
   const tagRealText = r.mainHeaderTagRealText,
     shouldShowTagReal = showTagReal && tagRealText,
@@ -463,7 +459,7 @@ const ResultPage = ({
                     ? [
                         racerNumbers[0] % 2 === 0 ? "even" : "odd",
 
-                        racerNumbers[0] <= underMax ? "under" : "over",
+                        racerNumbers[0] < 4 ? "under" : "over",
                       ].map((selection, idx) => {
                         const market = idx === 0 ? "evenodd" : "underover";
 
