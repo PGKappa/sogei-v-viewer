@@ -172,7 +172,7 @@ const TrackAnimation = ({ dict, names, odds, metadata, videoCurrentTime, channel
                 const delta = (idx + 1 - racer);
                 const move = delta * el.parentNode.offsetWidth;
                 el.style.transform = `translateX(${move}px)`;
-                el.style.visibility = idx <= 5 ? 'visible' : 'hidden';
+                el.style.visibility = idx < names.length ? 'visible' : 'hidden';
               }
             }
           }

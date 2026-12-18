@@ -4,6 +4,28 @@ import pages from "./pages";
 const oraInizioGiorno = window.v_param_pal_start;
 const oraFineGiorno = window.v_param_pal_end;
 
+// "HH:MM" -> minuti dalla mezzanotte (null se non valido).
+function minutesOf(time) {
+  const m = /^(\d{1,2}):(\d{2})/.exec(time || "");
+  return m ? +m[1] * 60 + +m[2] : null;
+}
+
+// Durata da usare per sincronizzare il video: game_duration dell'evento, ma
+// se l'intervallo reale tra la partenza della gara del video e quella della
+// prossima è più corto (es. game_duration 300 con gare ogni 4 minuti), il
+// countdown parte da quell'intervallo e il video andrebbe avanti troppo.
+function videoEventDuration() {
+  const total = data.statics.game_total_duration;
+  const prev = data.event.previous;
+  const prevStart = minutesOf(
+    prev && prev.results && prev.results[0] && prev.results[0].start_time
+  );
+  const curStart = minutesOf(data.event.current && data.event.current.start_time);
+  if (prevStart === null || curStart === null) return total;
+  const interval = ((curStart - prevStart + 1440) % 1440) * 60;
+  return interval > 0 && interval < total ? interval : total;
+}
+
 export function getErrorPageOptions() {
   return {
     cmd: "go-page",
@@ -41,7 +63,7 @@ export function getVideoPageOptions() {
       video: data.event.previous.video.src,
       //video: "http://xpegma.eu/webm/" + prev.video,
       metadata: data.event.previous.video.metadata,
-      videoTime: data.statics.game_total_duration - data.countdown,
+      videoTime: videoEventDuration() - data.countdown,
       // !!! multi: prev.multi,
       previousEvent: {
         arrival: data.event.previous.results[0].arrival,
