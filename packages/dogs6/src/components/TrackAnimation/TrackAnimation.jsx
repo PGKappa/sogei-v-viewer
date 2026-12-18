@@ -2,7 +2,6 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import "./TrackAnimation.scss";
 import RacerNumber from "../RacerNumber/RacerNumber.jsx";
-import { racersLayout, underMaxNumber } from "../../options/racers";
 const TrackAnimation = ({ dict, names, odds, metadata, videoCurrentTime, channel }) => {
   // videoCurrentTime  = 10;
   const [showIdx, setShowIdx] = useState(0),
@@ -107,8 +106,7 @@ const TrackAnimation = ({ dict, names, odds, metadata, videoCurrentTime, channel
 
     //  console.log('Meta', 'Start1',metaRacers,metadata);
     if (metaRacers && odds) {
-      const liveOddsIsUnder =
-          metaRacers[0] <= underMaxNumber(racersLayout(names.length)),
+      const liveOddsIsUnder = metaRacers[0] <= 3,
         liveOddsUnderOverSelection = liveOddsIsUnder
           ? 'under'
           : 'over',
@@ -174,7 +172,7 @@ const TrackAnimation = ({ dict, names, odds, metadata, videoCurrentTime, channel
                 const delta = (idx + 1 - racer);
                 const move = delta * el.parentNode.offsetWidth;
                 el.style.transform = `translateX(${move}px)`;
-                el.style.visibility = idx < names.length ? 'visible' : 'hidden';
+                el.style.visibility = idx <= 5 ? 'visible' : 'hidden';
               }
             }
           }
